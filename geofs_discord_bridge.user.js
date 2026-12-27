@@ -1,12 +1,13 @@
 // ==UserScript==
 // @name         GeoFS Discord Rich Presence Bridge
 // @namespace    http://tampermonkey.net
-// @version      3.0
+// @version      1.3.6
 // @description  GeoFS Discord Rich Presence + Settings menu in options bar
-// @match https://www.geo-fs.com/geofs.php*
-// @match https://geo-fs.com/geofs.php*
-// @match https://*.geo-fs.com/geofs.php*
+// @match        https://www.geo-fs.com/geofs.php*
+// @match        https://geo-fs.com/geofs.php*
+// @match        https://*.geo-fs.com/geofs.php*
 // @grant        GM_xmlhttpRequest
+// @grant        unsafeWindow
 // @connect      127.0.0.1
 // @connect      localhost
 // ==/UserScript==
@@ -314,6 +315,8 @@
         return 1;
     }
 
+    const baseUrl = "http://" + "127.0.0.1:8765";
+
     setInterval(() => {
         const g = pageWin.geofs;
         if (!g || !g.aircraft || !g.aircraft.instance) return;
@@ -345,7 +348,7 @@
 
         GM_xmlhttpRequest({
             method: "POST",
-            url: "http://127.0.0.1:8765/update",
+            url: baseUrl + "/update",
             headers: { "Content-Type": "application/json" },
             data: JSON.stringify({
                 altitude: alt,
@@ -367,4 +370,15 @@
             })
         });
     }, 2000);
+    
+    window.addEventListener("beforeunload", () => {
+        try {
+            GM_xmlhttpRequest({
+                method: "POST",
+                url: baseUrl + "/shutdown",
+                headers: { "Content-Type": "application/json" },
+                data: "{}"
+            });
+        } catch (e) {}
+    });
 })();
