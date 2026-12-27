@@ -2,7 +2,7 @@
 // @name         GeoFS Discord Rich Presence Bridge
 // @namespace    http://tampermonkey.net
 // @version      3.0
-// @description  GeoFS Discord Rich Presence + Settings Menu in Options Bar
+// @description  GeoFS Discord Rich Presence + Settings menu in options bar
 // @match https://www.geo-fs.com/geofs.php*
 // @match https://geo-fs.com/geofs.php*
 // @match https://*.geo-fs.com/geofs.php*
