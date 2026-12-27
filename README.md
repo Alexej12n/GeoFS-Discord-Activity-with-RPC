@@ -42,6 +42,7 @@ A lightweight Windows mod that connects the browser-based **GeoFS Flight Simulat
 2. Create a folder with a name, like `GeoFS-Discord` and put **geofs_discord.py** and **Start_GeoFS.bat** into this created folder.
 3. Double-click **`Start_GeoFS.bat`**. On first launch, it will automatically fetch `uv` and `pypresence`, start the Discord bridge invisibly in the background, and launch GeoFS.
 4. Open **OPTIONS → Discord** inside GeoFS to toggle your status or customize the layout anytime.
+5. If Windows shows a security warning when opening Start_GeoFS.bat, uncheck Always ask before opening this file and click Run (or right-click the file → Properties → check Unblock).
 
 ---
 
