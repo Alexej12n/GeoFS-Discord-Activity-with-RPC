@@ -10,7 +10,7 @@ A lightweight Windows mod that connects the browser-based **GeoFS Flight Simulat
 * **Touchdown Analysis:** Measures your vertical landing speed in feet per minute (`FPM`) right at touchdown and calculates a `1–10` landing score before switching back to taxiing.
 * **Flight Plan Route & Aircraft:** Reads your departure and arrival ICAO codes (`DEP ➔ ARR`) directly from the built-in GeoFS Flight Planner and displays them alongside your active aircraft.
 * **In-Game Discord Menu:** Adds a native-styled **Discord** section to the bottom of the GeoFS Options sidebar where you can toggle Rich Presence on/off and customize whether **Route**, **Flight infos**, and **Current plane** appear in the **Details** line, **State** line, or stay hidden.
-* **Silent Background Launcher & Desktop Icon:** Automatically downloads the official GeoFS icon, creates a desktop shortcut with the logo on first launch, runs invisibly without cluttering your taskbar, and exits automatically when Chrome closes.
+* **Zero-Setup Background Launcher:** Automatically downloads `uv` and all required Python dependencies on first launch, runs silently without cluttering your taskbar, detects your installed GeoFS Chrome App (`*GeoFS*.lnk`), and exits automatically when Chrome closes.
 
 ---
 
@@ -19,9 +19,9 @@ A lightweight Windows mod that connects the browser-based **GeoFS Flight Simulat
 1. **`geofs_discord_bridge.user.js` (Tampermonkey Userscript)**  
    Runs inside your browser on the GeoFS page. It reads live telemetry, runway coordinates, ATC instructions, and flight plan waypoints from the simulator, injects the custom **Discord** settings menu into the options sidebar, and sends all data locally to your PC.
 2. **`geofs_discord.py` (Python RPC Server)**  
-   Runs silently in the background on Windows. It receives the flight data from the browser, formats the status lines based on your in-game settings, pushes updates with the official GeoFS logo to the Discord desktop app, and shuts down automatically once you close Chrome.
-3. **`Start_GeoFS.vbs` (Silent VBScript Launcher)**  
-   Automatically fetches the GeoFS icon, creates a ready-to-pin **GeoFS** shortcut on your Desktop, starts the Python bridge invisibly without a console window, and opens GeoFS with a single click.
+   Runs silently in the background on Windows. It receives the flight data from the browser, formats the status lines based on your in-game settings, pushes updates with the official GeoFS logo to the Discord desktop app, and shuts down automatically once Chrome exits.
+3. **`Start_GeoFS.bat` (Silent Batch Launcher)**  
+   Automatically sets up `uv` and `pypresence` on first run (no manual Python or `pip` installation needed), starts the Python bridge invisibly in the background, and launches your installed GeoFS Chrome App (or opens GeoFS in your browser).
 
 ---
 
@@ -30,23 +30,26 @@ A lightweight Windows mod that connects the browser-based **GeoFS Flight Simulat
 ### 1. Prerequisites
 * **Discord Desktop App** *(Rich Presence does not work when using Discord in a web browser)*
 * **Tampermonkey** browser extension *(make sure **Developer Mode** / **Allow User Scripts** is enabled in `chrome://extensions`)*
-* **uv** or **Python 3.10+** *(with `pypresence` installed via `pip install pypresence`)*
+* *(No manual Python or `pip` installation required—`Start_GeoFS.bat` handles everything automatically!)*
 
 ### 2. Install the Userscript
 1. Open the **Tampermonkey** dashboard in your browser and click **Create a new script**.
-2. Copy the code from `geofs_discord_bridge.user.js` in this repository, paste it into the editor, and press `Ctrl + S` to save.
+2. Copy the raw code from `geofs_discord_bridge.user.js` in this repository, paste it into the editor, and press `Ctrl + S` to save.
 
 ### 3. Download & Launch
-1. Download `geofs_discord.py` and `Start_GeoFS.vbs` into the same folder on your PC (for example `Desktop\GeoFS-Discord`).
-2. Double-click **`Start_GeoFS.vbs`**. On first launch, it will automatically create a **GeoFS** shortcut with the official logo on your Desktop (which you can pin to your Taskbar), start the Discord bridge invisibly in the background, and launch GeoFS.
-3. Open **OPTIONS → Discord** inside GeoFS to customize your status layout anytime.
+1. Click the green **`<> Code`** button at the top of this repository and select **Download ZIP** (or download a release from the **Releases** sidebar), then extract the folder anywhere on your PC.
+2. Create a folder with a name, like `GeoFS-Discord` and put **geofs_discord.py** and **Start_GeoFS.bat** into this created folder.
+3. Double-click **`Start_GeoFS.bat`**. On first launch, it will automatically fetch `uv` and `pypresence`, start the Discord bridge invisibly in the background, and launch GeoFS.
+4. Open **OPTIONS → Discord** inside GeoFS to toggle your status or customize the layout anytime.
 
-# Personal suggestions
+---
 
-## Install GeoFS as Chrome-App and run Firefox as Browser
+## Personal Suggestions
 
-I personally use Firefox as my browser and the `install a chrome-app` feature to have a dedicated GeoFS "app", which gets monitored.
+### Install GeoFS as a Chrome App and use another browser (like Firefox) for browsing
+I personally use Firefox as my main browser and Chrome's **Install page as app** feature (`⋮` → *Cast, save, and share* → *Install page as app...*) to have a dedicated GeoFS window that gets launched and monitored automatically by `Start_GeoFS.bat`.
 
-I had problems with activity in discord just continuing, even tho GeoFS was closed. That was caused by the chrome browser being open in the background. 
+Because the background script closes when `chrome.exe` exits, keeping regular Chrome tabs open in the background would otherwise keep your Discord activity running even after closing the GeoFS window.
 
-## The good thing is, that you can manually turn off your activity before closing GeoFS, so you dont have GeoFS as activity, if you dont have geofs opened
+### Manually toggle activity off before closing GeoFS
+If you do use Chrome for regular browsing, you can simply open **OPTIONS → Discord** inside GeoFS and set **Show activity on Discord** to **Off** before closing the tab—that way your Discord status clears immediately even while Chrome stays open.
