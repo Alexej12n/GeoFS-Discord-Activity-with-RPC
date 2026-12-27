@@ -29,15 +29,16 @@ A lightweight Windows mod that connects the browser-based **GeoFS Flight Simulat
 
 ### 1. Prerequisites
 * **Discord Desktop App** *(Rich Presence does not work when using Discord in a web browser)*
-* **Tampermonkey** browser extension *(make sure **Developer Mode** / **Allow User Scripts** is enabled in `chrome://extensions`)*
+* **Tampermonkey** browser extension *(make sure **Developer Mode** / **Allow User Scripts** is enabled in chrome://extensions)*
 * *(No manual Python or `pip` installation required—`Start_GeoFS.bat` handles everything automatically!)*
+* **Google Chrome*
 
 ### 2. Install the Userscript
 1. Open the **Tampermonkey** dashboard in your browser and click **Create a new script**.
-2. Copy the raw code from `geofs_discord_bridge.user.js` in this repository, paste it into the editor, and press `Ctrl + S` to save.
+2. Copy the raw code from *[`geofs_discord_bridge.user.js`](https://github.com/Alexej12n/GeoFS-Discord-RPC-Activity-on-Discord/blob/main/geofs_discord_bridge.user.js)* in this repository, paste it into the editor, and press `Ctrl + S` to save.
 
 ### 3. Download & Launch
-1. Click the green **`<> Code`** button at the top of this repository and select **Download ZIP** (or download a release from the **Releases** sidebar), then extract the folder anywhere on your PC.
+1. Download *[geofs_discord.py](https://github.com/Alexej12n/GeoFS-Discord-RPC-Activity-on-Discord/releases/download/v.1.0.0/geofs_discord.py)* and *[Start_GeoFS.bat](https://github.com/Alexej12n/GeoFS-Discord-RPC-Activity-on-Discord/releases/download/v.1.0.0/Start_GeoFS.bat)* from a release in the **Releases** sidebar of this repository.
 2. Create a folder with a name, like `GeoFS-Discord` and put **geofs_discord.py** and **Start_GeoFS.bat** into this created folder.
 3. Double-click **`Start_GeoFS.bat`**. On first launch, it will automatically fetch `uv` and `pypresence`, start the Discord bridge invisibly in the background, and launch GeoFS.
 4. Open **OPTIONS → Discord** inside GeoFS to toggle your status or customize the layout anytime.
